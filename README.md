@@ -53,10 +53,11 @@ Os testes incluem tarefas sintéticas pequenas. O tempo de CPU do núcleo, a dur
 
 ## Resultados por rodada
 
-**14 rodadas** · 2 com ganho · 12 sem ganho · 0 com resultado inconclusivo
+**15 rodadas** · 3 com ganho · 12 sem ganho · 0 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [0015](rodadas/0015/README.md) | Treino | Uma avaliação por grupo de regras equivalentes | Ganho |
 | [0014](rodadas/0014/README.md) | Neurônio | Aprender a pista e sua operação em conjunto | Sem ganho |
 | [0013](rodadas/0013/README.md) | Memória | Um bit que alterna ou permanece ligado | Sem ganho |
 | [0012](rodadas/0012/README.md) | Treino | Menos memória temporária no treino | Ganho |
