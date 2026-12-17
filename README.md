@@ -53,10 +53,11 @@ Os testes incluem tarefas sintéticas pequenas. O tempo de CPU do núcleo, a dur
 
 ## Resultados por rodada
 
-**34 rodadas** · 15 com ganho · 18 sem ganho · 1 com resultado inconclusivo
+**35 rodadas** · 16 com ganho · 18 sem ganho · 1 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [0035](rodadas/0035/README.md) | Fluxo | Do texto ao próximo símbolo com um cursor nativo | Ganho |
 | [0034](rodadas/0034/README.md) | Saída | Escolher o próximo símbolo com os dois maiores escores e uma margem numérica | Ganho |
 | [0033](rodadas/0033/README.md) | Fluxo | Antecipar a primeira escolha com margem de segurança numérica | Ganho |
 | [0032](rodadas/0032/README.md) | Saída | Compactar a projeção de saída e medir a evolução desde o piloto | Ganho |
