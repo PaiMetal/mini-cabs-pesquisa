@@ -1,0 +1,60 @@
+# Mini Cabs
+
+**Pesquisa experimental em modelos de IA que rodam em um processador local.**
+
+**E se parte da lógica de execução do modelo ficasse nos próprios pesos?** O Mini Cabs explora essa ideia para reduzir o trabalho que o computador faz antes de produzir o primeiro símbolo de uma resposta.
+
+Mudar três bits na linha de uma palavra pode trocar a instrução “copie esta palavra” por “escolha um dos vizinhos”. O código do motor permanece igual, mas os dados que chegam ao neurônio mudam. O motor define as operações disponíveis. Os pesos aprendidos determinam qual delas aplicar a cada palavra.
+
+[Resultados por rodada](#resultados-por-rodada) · [O neurônio N1](#o-neurônio-n1) · [Como ler os resultados](#como-ler-os-resultados)
+
+## O que existe dentro de um peso
+
+Na variante experimental com filtro, cada palavra do vocabulário tem uma linha com 32 números de ponto flutuante de 32 bits. A linha ocupa 128 bytes. Reservamos os três bits menos significativos da primeira coordenada para indicar uma entre oito operações. Esses bits fazem parte do número. Escrevê-los pode alterar ligeiramente seu valor.
+
+| Onde fica | O que faz |
+| --- | --- |
+| Linha de pesos | Representa a palavra e guarda o código da operação escolhida no treino. |
+| Filtro de entrada | Interpreta o código e decide quais posições da frase serão usadas. |
+| N1 | Combina os vetores selecionados e registra informação sobre a ordem em que chegaram. |
+| Saída | Calcula as pontuações dos símbolos e emite um de cada vez, até o fim ou o limite de geração. |
+
+Imagine duas escolhas pendentes. A primeira indica qual vizinho de uma palavra deve ser lido. A segunda será usada no ponto de escolha seguinte. Uma instrução consegue cancelar só a primeira e preservar a segunda. Para isso, o filtro usa dois bits de estado.
+
+**A decisão aprendida fica nos pesos.** O motor em C dá significado a cada código. Em cada tarefa, o treino compara instruções candidatas, procurando evitar que entradas que exigem respostas diferentes fiquem indistinguíveis. Depois ajusta os valores numéricos do gerador. A tabela de operações é definida pelo projeto.
+
+## O neurônio N1
+
+Somar dois vetores produz o mesmo resultado em qualquer ordem. Para distinguir algumas sequências que têm a mesma soma, o N1 mantém também uma área orientada em cada par de coordenadas. Uma linha de 32 números fornece 16 pares.
+
+![Atualização da área orientada e da soma do N1](equacoes/estado.svg)
+
+Aqui, **x** é o próximo par, **A** é a soma acumulada e **D** é a área. O símbolo ∧ representa o determinante de dois vetores no plano. A área é calculada antes de atualizar a soma. Na variante sem desconto, ρ vale 1.
+
+Por exemplo, os vetores (1, 0) e (0, 1) somam (1, 1) nas duas ordens. Partindo de zero, a área termina em +1 numa ordem e em −1 na outra. Sequências diferentes ainda podem produzir o mesmo estado.
+
+![Como a soma e a área entram nas duas componentes da ativação](equacoes/leitura.svg)
+
+O par local ℓ vem do símbolo anterior ou do início da geração. O contador t indica quantos vetores entraram no estado. A área entra com sinais opostos e m é o número de pares de posições, com mínimo de um. A variante de contraste usa os dois valores p e q para repartir a ativação.
+
+![Porta de contraste testada no N1](equacoes/contraste.svg)
+
+O ganho g fica entre zero e um. Uma componente recebe g e a outra recebe o complemento. Na geração, o símbolo emitido também participa da próxima atualização. O motor pode entregar cada trecho assim que o calcula.
+
+## Como ler os resultados
+
+Cada rodada tem uma pergunta, um controle, um resultado e uma limitação. Quando a regra matemática muda, a ficha traz a equação testada e sua legenda. Algumas fórmulas descrevem tentativas descartadas. As otimizações de implementação preservam a regra matemática quando indicado.
+
+* **Ganho** indica confirmação no cenário descrito. O critério de referência é pelo menos 5% de economia em uma medida principal ou dois pontos percentuais de melhora em qualidade, sem regressão relevante nos controles definidos para aquela rodada.
+* **Sem ganho** registra uma hipótese que falhou em algum critério, mesmo que uma das medidas tenha melhorado.
+* **Inconclusivo** indica que a evidência ainda não permite decidir.
+
+Os testes incluem tarefas sintéticas pequenas. O tempo de CPU do núcleo, a duração do treino e o tempo que uma pessoa espera pela resposta são medidas diferentes. Os percentuais de rodadas distintas não devem ser somados. A pesquisa avalia combinações de técnicas e não estabelece prioridade científica ou superioridade geral do modelo.
+
+## Resultados por rodada
+
+**1 rodada** · 0 com ganho · 1 sem ganho · 0 com resultado inconclusivo
+
+| Rodada | Frente | Experimento | Decisão |
+| ---: | --- | --- | --- |
+| [0001](rodadas/0001/README.md) | Saída | Escolha do próximo símbolo por blocos | Sem ganho |
