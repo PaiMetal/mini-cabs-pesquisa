@@ -53,10 +53,11 @@ Os testes incluem tarefas sintéticas pequenas. O tempo de CPU do núcleo, a dur
 
 ## Resultados por rodada
 
-**36 rodadas** · 17 com ganho · 18 sem ganho · 1 com resultado inconclusivo
+**37 rodadas** · 17 com ganho · 19 sem ganho · 1 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [0037](rodadas/0037/README.md) | Memória | Estados diferentes para sequências que o N1 confundia | Sem ganho |
 | [0036](rodadas/0036/README.md) | Treino | Menos memória na pilha ao calcular o gradiente do N1 | Ganho |
 | [0035](rodadas/0035/README.md) | Fluxo | Do texto ao próximo símbolo com um cursor nativo | Ganho |
 | [0034](rodadas/0034/README.md) | Saída | Escolher o próximo símbolo com os dois maiores escores e uma margem numérica | Ganho |
