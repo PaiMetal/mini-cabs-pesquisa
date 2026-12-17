@@ -53,10 +53,11 @@ Os testes incluem tarefas sintéticas pequenas. O tempo de CPU do núcleo, a dur
 
 ## Resultados por rodada
 
-**31 rodadas** · 12 com ganho · 18 sem ganho · 1 com resultado inconclusivo
+**32 rodadas** · 13 com ganho · 18 sem ganho · 1 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [0032](rodadas/0032/README.md) | Saída | Compactar a projeção de saída e medir a evolução desde o piloto | Ganho |
 | [0031](rodadas/0031/README.md) | Pesos | Comprimir e reutilizar os pesos de cada símbolo gerado | Ganho |
 | [0030](rodadas/0030/README.md) | Neurônio | Pesos de entrada em 16 bits e acumulação em 32 bits | Ganho |
 | [0029](rodadas/0029/README.md) | Pesos | Agrupar os pesos de oito símbolos na saída | Sem ganho |
