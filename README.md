@@ -53,10 +53,11 @@ Os testes incluem tarefas sintéticas pequenas. O tempo de CPU do núcleo, a dur
 
 ## Resultados por rodada
 
-**9 rodadas** · 1 com ganho · 8 sem ganho · 0 com resultado inconclusivo
+**10 rodadas** · 1 com ganho · 9 sem ganho · 0 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [0010](rodadas/0010/README.md) | Neurônio | A posição da ação muda o resultado | Sem ganho |
 | [0009](rodadas/0009/README.md) | Treino | Busca exata com interrupção antecipada | Ganho |
 | [0008](rodadas/0008/README.md) | Neurônio | Seleção com um passo de contexto | Sem ganho |
 | [0007](rodadas/0007/README.md) | Memória | Filtro de palavras pela magnitude dos vetores | Sem ganho |
