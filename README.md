@@ -53,8 +53,9 @@ Os testes incluem tarefas sintéticas pequenas. O tempo de CPU do núcleo, a dur
 
 ## Resultados por rodada
 
-**1 rodada** · 0 com ganho · 1 sem ganho · 0 com resultado inconclusivo
+**2 rodadas** · 0 com ganho · 2 sem ganho · 0 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [0002](rodadas/0002/README.md) | Neurônio | Ativação por contraste entre duas entradas | Sem ganho |
 | [0001](rodadas/0001/README.md) | Saída | Escolha do próximo símbolo por blocos | Sem ganho |
