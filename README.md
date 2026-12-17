@@ -53,10 +53,11 @@ Os testes incluem tarefas sintéticas pequenas. O tempo de CPU do núcleo, a dur
 
 ## Resultados por rodada
 
-**24 rodadas** · 8 com ganho · 15 sem ganho · 1 com resultado inconclusivo
+**25 rodadas** · 9 com ganho · 15 sem ganho · 1 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [0025](rodadas/0025/README.md) | Fluxo | Uma máscara de 64 bits até o primeiro símbolo | Ganho |
 | [0024](rodadas/0024/README.md) | Treino | Interromper a validação de uma época | Sem ganho |
 | [0023](rodadas/0023/README.md) | Treino | O efeito do marcador e da escolha da época | Ganho |
 | [0022](rodadas/0022/README.md) | Pesos | Quando dispensar um marcador de ordem | Inconclusivo |
