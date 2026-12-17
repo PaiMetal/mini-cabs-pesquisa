@@ -53,10 +53,11 @@ Os testes incluem tarefas sintéticas pequenas. O tempo de CPU do núcleo, a dur
 
 ## Resultados por rodada
 
-**6 rodadas** · 0 com ganho · 6 sem ganho · 0 com resultado inconclusivo
+**7 rodadas** · 0 com ganho · 7 sem ganho · 0 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [0007](rodadas/0007/README.md) | Memória | Filtro de palavras pela magnitude dos vetores | Sem ganho |
 | [0006](rodadas/0006/README.md) | Memória | Escala da memória de ordem em sequências longas | Sem ganho |
 | [0005](rodadas/0005/README.md) | Fluxo | Soma e área em uma única passagem | Sem ganho |
 | [0004](rodadas/0004/README.md) | Pesos | Compressão exata por dicionário de bytes | Sem ganho |
