@@ -53,10 +53,11 @@ Os testes incluem tarefas sintéticas pequenas. O tempo de CPU do núcleo, a dur
 
 ## Resultados por rodada
 
-**21 rodadas** · 7 com ganho · 14 sem ganho · 0 com resultado inconclusivo
+**22 rodadas** · 7 com ganho · 14 sem ganho · 1 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [0022](rodadas/0022/README.md) | Pesos | Quando dispensar um marcador de ordem | Inconclusivo |
 | [0021](rodadas/0021/README.md) | Neurônio | Cancelar só a decisão imediata | Ganho |
 | [0020](rodadas/0020/README.md) | Memória | Duas decisões pendentes em dois bits | Sem ganho |
 | [0019](rodadas/0019/README.md) | Treino | Menos memória ao preparar o treino | Ganho |
