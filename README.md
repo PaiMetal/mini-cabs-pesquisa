@@ -53,10 +53,11 @@ Os testes incluem tarefas sintéticas pequenas. O tempo de CPU do núcleo, a dur
 
 ## Resultados por rodada
 
-**27 rodadas** · 10 com ganho · 16 sem ganho · 1 com resultado inconclusivo
+**28 rodadas** · 10 com ganho · 17 sem ganho · 1 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [0028](rodadas/0028/README.md) | Saída | Projetar juntos os três últimos blocos de saída | Sem ganho |
 | [0027](rodadas/0027/README.md) | Fluxo | Antecipar a leitura das posições escolhidas | Ganho |
 | [0026](rodadas/0026/README.md) | Pesos | Agrupar os bytes que contêm instruções | Sem ganho |
 | [0025](rodadas/0025/README.md) | Fluxo | Uma máscara de 64 bits até o primeiro símbolo | Ganho |
