@@ -53,10 +53,11 @@ Os testes incluem tarefas sintéticas pequenas. O tempo de CPU do núcleo, a dur
 
 ## Resultados por rodada
 
-**49 rodadas** · 25 com ganho · 23 sem ganho · 1 com resultado inconclusivo
+**50 rodadas** · 26 com ganho · 23 sem ganho · 1 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [0050](rodadas/0050/README.md) | Saída | Segunda triagem com o último bit adiado | Ganho |
 | [0049](rodadas/0049/README.md) | Neurônio | SiLU vetorial com recálculo em decisões ambíguas | Ganho |
 | [0048](rodadas/0048/README.md) | Pesos | Limites inteiros calibrados pelos pesos de saída | Ganho |
 | [0047](rodadas/0047/README.md) | Saída | Seleção por blocos e cálculo vetorial das escalas | Sem ganho |
