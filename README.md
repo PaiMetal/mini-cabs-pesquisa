@@ -24,9 +24,9 @@ As medianas são de um Apple M1 e excluem a camada opcional. O leitor reproduziu
 
 ## Última rodada em português
 
-[**PT11 · Separação entre perguntas de estudo e iniciativas na conversa**](rodadas/PT11/README.md) · Inconclusivo
+[**PT12 · Recuperação de definições em pesos persistentes por perfil**](rodadas/PT12/README.md) · Ganho
 
-O gerador reproduziu 72 de 72 realizações esperadas com substituição dos conceitos. Nas 320 combinações reservadas da voz interna, as 320 saídas coincidiram com os alvos. A política não iniciou uma segunda intervenção durante os 48 passos sem resposta. O pacote de fala ocupa 76.477 bytes.
+O modelo recuperou dez palavras e as oito definições extraídas após a reabertura. Não houve ativações nos vinte controles. As 45 revisões passaram. O acervo ocupou 94.208 bytes, dos quais 86.282 foram pacotes de pesos e 7.926 foram índice e estrutura. As medianas de CPU foram 23,13 ms por ajuste e 1,43 ms por leitura positiva.
 
 ## Modelo de português
 
@@ -86,10 +86,11 @@ Os conjuntos de teste e modelos variam entre rodadas. Os percentuais de rodadas 
 
 ## Resultados por rodada
 
-**65 rodadas** · 33 com ganho · 26 sem ganho · 6 com resultado inconclusivo
+**66 rodadas** · 34 com ganho · 26 sem ganho · 6 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [PT12](rodadas/PT12/README.md) | Memória | Recuperação de definições em pesos persistentes por perfil | Ganho |
 | [PT11](rodadas/PT11/README.md) | Saída | Separação entre perguntas de estudo e iniciativas na conversa | Inconclusivo |
 | [PT10](rodadas/PT10/README.md) | Treino | Intenção de resposta com oito classes e contexto de diálogo | Inconclusivo |
 | [PT09](rodadas/PT09/README.md) | Memória | Recuperação de palavras após leitura e ajuste local | Ganho |
