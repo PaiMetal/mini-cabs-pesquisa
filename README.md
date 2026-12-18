@@ -53,10 +53,11 @@ Os testes incluem tarefas sintéticas pequenas. O tempo de CPU do núcleo, a dur
 
 ## Resultados por rodada
 
-**52 rodadas** · 27 com ganho · 24 sem ganho · 1 com resultado inconclusivo
+**53 rodadas** · 27 com ganho · 25 sem ganho · 1 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [0053](rodadas/0053/README.md) | Neurônio | Limite da pré-ativação do N1 | Sem ganho |
 | [0052](rodadas/0052/README.md) | Fluxo | Primeira emissão e entrega incremental | Sem ganho |
 | [0051](rodadas/0051/README.md) | Pesos | Redistribuição dos bits na leitura da entrada | Ganho |
 | [0050](rodadas/0050/README.md) | Saída | Segunda triagem com o último bit adiado | Ganho |
