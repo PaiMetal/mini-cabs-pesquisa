@@ -24,9 +24,9 @@ As medianas são de um Apple M1 e excluem a camada opcional. O leitor reproduziu
 
 ## Última rodada em português
 
-[**PT10 · Intenção de resposta com oito classes e contexto de diálogo**](rodadas/PT10/README.md) · Inconclusivo
+[**PT11 · Separação entre perguntas de estudo e iniciativas na conversa**](rodadas/PT11/README.md) · Inconclusivo
 
-O classificador acertou 78 de 80 casos de desenvolvimento e 67 de 96 no teste independente. O F1 macro foi de 0,701 no teste independente. O modelo ocupou 85.814 bytes em disco e 192.436 bytes em buffers de pesos residentes. A mediana de inferência na avaliação de desenvolvimento foi de 0,123 ms.
+O gerador reproduziu 72 de 72 realizações esperadas com substituição dos conceitos. Nas 320 combinações reservadas da voz interna, as 320 saídas coincidiram com os alvos. A política não iniciou uma segunda intervenção durante os 48 passos sem resposta. O pacote de fala ocupa 76.477 bytes.
 
 ## Modelo de português
 
@@ -86,10 +86,11 @@ Os conjuntos de teste e modelos variam entre rodadas. Os percentuais de rodadas 
 
 ## Resultados por rodada
 
-**64 rodadas** · 33 com ganho · 26 sem ganho · 5 com resultado inconclusivo
+**65 rodadas** · 33 com ganho · 26 sem ganho · 6 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [PT11](rodadas/PT11/README.md) | Saída | Separação entre perguntas de estudo e iniciativas na conversa | Inconclusivo |
 | [PT10](rodadas/PT10/README.md) | Treino | Intenção de resposta com oito classes e contexto de diálogo | Inconclusivo |
 | [PT09](rodadas/PT09/README.md) | Memória | Recuperação de palavras após leitura e ajuste local | Ganho |
 | [PT08](rodadas/PT08/README.md) | Treino | Escolha adaptativa de temas com recompensas simuladas | Ganho |
