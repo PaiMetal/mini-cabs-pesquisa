@@ -24,9 +24,9 @@ As medianas são de um Apple M1 e excluem a camada opcional. O leitor reproduziu
 
 ## Última rodada em português
 
-[**PT06 · Correções supervisionadas em pesos separados por perfil**](rodadas/PT06/README.md) · Inconclusivo
+[**PT07 · Perguntas e intenções de estudo com um segundo N1**](rodadas/PT07/README.md) · Inconclusivo
 
-O primeiro ganho numérico saturou na 11ª associação. Ao reduzi-lo de 12 para 6, foram recuperadas 16 de 16 associações originais e 16 de 16 variações de caixa e pontuação. Nenhuma das 16 paráfrases recuperou a resposta ensinada. As 15 outras associações foram preservadas após uma correção. Não houve ativação nas 480 consultas externas. O perfil do ensaio ocupou 20.613 bytes adicionais. O ajuste consumiu 4,32 ms de CPU na mediana das 16 escritas locais no M1.
+O gerador reproduziu 1.600 de 1.600 formulações com temas novos e 320 de 320 com combinações também reservadas. O arquivo auxiliar ocupa 68.379 bytes. O leitor mantém 127.048 bytes adicionais de pesos residentes. O tempo mediano de geração foi 0,411 ms em um M1.
 
 ## Modelo de português
 
@@ -86,10 +86,11 @@ Os conjuntos de teste e modelos variam entre rodadas. Os percentuais de rodadas 
 
 ## Resultados por rodada
 
-**60 rodadas** · 31 com ganho · 26 sem ganho · 3 com resultado inconclusivo
+**61 rodadas** · 31 com ganho · 26 sem ganho · 4 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [PT07](rodadas/PT07/README.md) | Treino | Perguntas e intenções de estudo com um segundo N1 | Inconclusivo |
 | [PT06](rodadas/PT06/README.md) | Treino | Correções supervisionadas em pesos separados por perfil | Inconclusivo |
 | [PT05](rodadas/PT05/README.md) | Saída | Desempate consistente para nomes repetidos em históricos longos | Ganho |
 | [PT04](rodadas/PT04/README.md) | Saída | Leitura nativa de blocos compactos na geração em português | Ganho |
