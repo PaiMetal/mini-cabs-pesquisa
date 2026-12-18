@@ -53,10 +53,11 @@ Os testes incluem tarefas sintéticas pequenas. O tempo de CPU do núcleo, a dur
 
 ## Resultados por rodada
 
-**46 rodadas** · 23 com ganho · 22 sem ganho · 1 com resultado inconclusivo
+**47 rodadas** · 23 com ganho · 23 sem ganho · 1 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [0047](rodadas/0047/README.md) | Saída | Seleção por blocos e cálculo vetorial das escalas | Sem ganho |
 | [0046](rodadas/0046/README.md) | Neurônio | Leitura dos pesos de 15 bits durante a atualização do N1 | Ganho |
 | [0045](rodadas/0045/README.md) | Pesos | Escolha do símbolo pelos bits altos dos pesos | Ganho |
 | [0044](rodadas/0044/README.md) | Saída | Uma exponencial comum para os símbolos fora da máscara | Ganho |
