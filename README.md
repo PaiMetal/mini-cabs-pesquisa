@@ -53,10 +53,11 @@ Os testes incluem tarefas sintéticas pequenas. O tempo de CPU do núcleo, a dur
 
 ## Resultados por rodada
 
-**40 rodadas** · 18 com ganho · 21 sem ganho · 1 com resultado inconclusivo
+**41 rodadas** · 19 com ganho · 21 sem ganho · 1 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [0041](rodadas/0041/README.md) | Saída | Escolha do próximo símbolo por fronteiras entre escores | Ganho |
 | [0040](rodadas/0040/README.md) | Pesos | Quatro bytes por símbolo para comparar ordem e duração | Ganho |
 | [0039](rodadas/0039/README.md) | Neurônio | Quando a duração das repetições ajuda a distinguir a ordem | Sem ganho |
 | [0038](rodadas/0038/README.md) | Treino | O efeito de treinar sequências inversas no mesmo minilote | Sem ganho |
