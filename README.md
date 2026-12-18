@@ -24,9 +24,9 @@ As medianas são de um Apple M1 e excluem a camada opcional. O leitor reproduziu
 
 ## Última rodada em português
 
-[**PT08 · Escolha adaptativa de temas com recompensas simuladas**](rodadas/PT08/README.md) · Ganho
+[**PT09 · Recuperação de palavras após leitura e ajuste local**](rodadas/PT09/README.md) · Ganho
 
-A escolha do tema favorecido na segunda metade subiu de 11,56% para 83,67%. No controle passou de 33,78% para 33,33%. A diferença entre as mudanças foi de 72,56 pontos percentuais. O intervalo de 95% por reamostragem de pares foi de 70,22 a 74,89 pontos.
+A recuperação passou de 0 para 10 acertos em 10 títulos. Em outro processo, os pesos recuperaram as 10 palavras sem ativação nos 20 controles. As 45 revisões de associações anteriores passaram. A camada serializada ocupou 13.445 bytes. As fichas retiveram outros 3.925 bytes de conteúdo. A mediana por ajuste foi de 7,61 ms de CPU.
 
 ## Modelo de português
 
@@ -86,10 +86,11 @@ Os conjuntos de teste e modelos variam entre rodadas. Os percentuais de rodadas 
 
 ## Resultados por rodada
 
-**62 rodadas** · 32 com ganho · 26 sem ganho · 4 com resultado inconclusivo
+**63 rodadas** · 33 com ganho · 26 sem ganho · 4 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [PT09](rodadas/PT09/README.md) | Memória | Recuperação de palavras após leitura e ajuste local | Ganho |
 | [PT08](rodadas/PT08/README.md) | Treino | Escolha adaptativa de temas com recompensas simuladas | Ganho |
 | [PT07](rodadas/PT07/README.md) | Treino | Perguntas e intenções de estudo com um segundo N1 | Inconclusivo |
 | [PT06](rodadas/PT06/README.md) | Treino | Correções supervisionadas em pesos separados por perfil | Inconclusivo |
