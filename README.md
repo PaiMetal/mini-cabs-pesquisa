@@ -8,9 +8,9 @@ O Mini Cabs combina um cálculo de ordem chamado N1 com uma rede recorrente e at
 
 ## Última rodada em português
 
-[**PT03 · Compactação reversível por bloco e por coluna**](rodadas/PT03/README.md) · Ganho
+[**PT04 · Leitura nativa de blocos compactos na geração em português**](rodadas/PT04/README.md) · Ganho
 
-O pacote passou de 294.486 para 266.736 bytes, redução de 9,42%. São 2,030 bits por parâmetro em média. Com compressão DEFLATE por matriz obtivemos 280.822 bytes. Com a distribuição por bloco chegamos a 273.726. Ao separar as colunas da projeção de saída chegamos a 270.039. A escrita por prefixos e um cabeçalho binário completaram a redução.
+Os pesos em memória passaram de 4.205.188 para 392.889 bytes. As medianas de CPU por resposta caíram de 1,084 para 0,471 ms sem histórico, de 1,962 para 1,316 ms com 15 trocas e de 12,010 para 9,170 ms com 205 trocas. As 538 comparações reproduziram o mesmo texto e os mesmos eventos de geração.
 
 ## Modelo de português
 
@@ -70,10 +70,11 @@ Os conjuntos de teste e modelos variam entre rodadas. Os percentuais de rodadas 
 
 ## Resultados por rodada
 
-**57 rodadas** · 29 com ganho · 26 sem ganho · 2 com resultado inconclusivo
+**58 rodadas** · 30 com ganho · 26 sem ganho · 2 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [PT04](rodadas/PT04/README.md) | Saída | Leitura nativa de blocos compactos na geração em português | Ganho |
 | [PT03](rodadas/PT03/README.md) | Pesos | Compactação reversível por bloco e por coluna | Ganho |
 | [PT02](rodadas/PT02/README.md) | Pesos | Onze tentativas de reduzir níveis e escalas sem retreinar | Sem ganho |
 | [PT01](rodadas/PT01/README.md) | Pesos | Pesos de dois bits e calibração do N1 para português | Inconclusivo |
