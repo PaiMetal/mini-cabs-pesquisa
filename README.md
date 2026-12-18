@@ -53,10 +53,11 @@ Os testes incluem tarefas sintéticas pequenas. O tempo de CPU do núcleo, a dur
 
 ## Resultados por rodada
 
-**42 rodadas** · 20 com ganho · 21 sem ganho · 1 com resultado inconclusivo
+**43 rodadas** · 20 com ganho · 22 sem ganho · 1 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [0043](rodadas/0043/README.md) | Pesos | Escala de leitura recuperada pela paridade dos pesos | Sem ganho |
 | [0042](rodadas/0042/README.md) | Fluxo | Entrega incremental no gerador de conversa | Ganho |
 | [0041](rodadas/0041/README.md) | Saída | Escolha do próximo símbolo por fronteiras entre escores | Ganho |
 | [0040](rodadas/0040/README.md) | Pesos | Quatro bytes por símbolo para comparar ordem e duração | Ganho |
