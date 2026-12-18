@@ -53,10 +53,11 @@ Os testes incluem tarefas sintéticas pequenas. O tempo de CPU do núcleo, a dur
 
 ## Resultados por rodada
 
-**43 rodadas** · 20 com ganho · 22 sem ganho · 1 com resultado inconclusivo
+**44 rodadas** · 21 com ganho · 22 sem ganho · 1 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [0044](rodadas/0044/README.md) | Saída | Uma exponencial comum para os símbolos fora da máscara | Ganho |
 | [0043](rodadas/0043/README.md) | Pesos | Escala de leitura recuperada pela paridade dos pesos | Sem ganho |
 | [0042](rodadas/0042/README.md) | Fluxo | Entrega incremental no gerador de conversa | Ganho |
 | [0041](rodadas/0041/README.md) | Saída | Escolha do próximo símbolo por fronteiras entre escores | Ganho |
