@@ -24,9 +24,9 @@ As medianas são de um Apple M1 e excluem a camada opcional. O leitor reproduziu
 
 ## Última rodada em português
 
-[**PT09 · Recuperação de palavras após leitura e ajuste local**](rodadas/PT09/README.md) · Ganho
+[**PT10 · Intenção de resposta com oito classes e contexto de diálogo**](rodadas/PT10/README.md) · Inconclusivo
 
-A recuperação passou de 0 para 10 acertos em 10 títulos. Em outro processo, os pesos recuperaram as 10 palavras sem ativação nos 20 controles. As 45 revisões de associações anteriores passaram. A camada serializada ocupou 13.445 bytes. As fichas retiveram outros 3.925 bytes de conteúdo. A mediana por ajuste foi de 7,61 ms de CPU.
+O classificador acertou 78 de 80 casos de desenvolvimento e 67 de 96 no teste independente. O F1 macro foi de 0,701 no teste independente. O modelo ocupou 85.814 bytes em disco e 192.436 bytes em buffers de pesos residentes. A mediana de inferência na avaliação de desenvolvimento foi de 0,123 ms.
 
 ## Modelo de português
 
@@ -86,10 +86,11 @@ Os conjuntos de teste e modelos variam entre rodadas. Os percentuais de rodadas 
 
 ## Resultados por rodada
 
-**63 rodadas** · 33 com ganho · 26 sem ganho · 4 com resultado inconclusivo
+**64 rodadas** · 33 com ganho · 26 sem ganho · 5 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [PT10](rodadas/PT10/README.md) | Treino | Intenção de resposta com oito classes e contexto de diálogo | Inconclusivo |
 | [PT09](rodadas/PT09/README.md) | Memória | Recuperação de palavras após leitura e ajuste local | Ganho |
 | [PT08](rodadas/PT08/README.md) | Treino | Escolha adaptativa de temas com recompensas simuladas | Ganho |
 | [PT07](rodadas/PT07/README.md) | Treino | Perguntas e intenções de estudo com um segundo N1 | Inconclusivo |
