@@ -6,11 +6,27 @@ O Mini Cabs combina um cálculo de ordem chamado N1 com uma rede recorrente e at
 
 [Modelo de português](#modelo-de-português) · [Pesos compactos](#pesos-compactos) · [Resultados por rodada](#resultados-por-rodada)
 
+## Mini Cabs Leve
+
+O pacote de português reúne os pesos e os vocabulários em **266.736 bytes**. O leitor local calcula as projeções diretamente com códigos compactos e mantém três matrizes do contexto em precisão maior. Uma camada opcional guarda correções confirmadas em pesos separados por perfil.
+
+| Medida | PT01 calibrada | Leitor leve |
+| --- | ---: | ---: |
+| Pacote em disco | 294.486 bytes | 266.736 bytes |
+| Bits por parâmetro incluindo o pacote | 2,241 | 2,030 |
+| Pesos residentes | 4.205.188 bytes | 392.889 bytes |
+| CPU por resposta sem histórico | 1,074 ms | 0,469 ms |
+| CPU por resposta com 205 trocas | 12,083 ms | 9,178 ms |
+
+As medianas são de um Apple M1 e excluem a camada opcional. O leitor reproduziu os eventos da versão anterior em 628 casos, inclusive seus erros de linguagem. A compactação reversível explica a economia no arquivo. A implementação nativa explica a maior parte da redução de tempo e de memória. No mesmo leitor nativo, abrir o arquivo menor custou 6,15 ms de CPU, contra 0,93 ms para o anterior.
+
+[Compactação reversível](rodadas/PT03/README.md) · [Leitor e controle de tempo](rodadas/PT04/README.md) · [Validação ampliada](rodadas/PT05/README.md) · [Treino por perfil](rodadas/PT06/README.md)
+
 ## Última rodada em português
 
-[**PT05 · Desempate consistente para nomes repetidos em históricos longos**](rodadas/PT05/README.md) · Ganho
+[**PT06 · Correções supervisionadas em pesos separados por perfil**](rodadas/PT06/README.md) · Inconclusivo
 
-A versão PT04 divergiu em 54 dos 90 casos extras. O novo particionamento preservou os eventos do motor de referência em 628 de 628 casos. O pacote permaneceu em 266.736 bytes e os pesos residentes em 392.889 bytes. As medianas de CPU foram 0,469, 1,317 e 9,178 ms por resposta contra 1,074, 1,982 e 12,083 ms com o leitor original, em históricos de zero, 15 e 205 trocas.
+O primeiro ganho numérico saturou na 11ª associação. Ao reduzi-lo de 12 para 6, foram recuperadas 16 de 16 associações originais e 16 de 16 variações de caixa e pontuação. Nenhuma das 16 paráfrases recuperou a resposta ensinada. As 15 outras associações foram preservadas após uma correção. Não houve ativação nas 480 consultas externas. O perfil do ensaio ocupou 20.613 bytes adicionais. O ajuste consumiu 4,32 ms de CPU na mediana das 16 escritas locais no M1.
 
 ## Modelo de português
 
@@ -70,10 +86,11 @@ Os conjuntos de teste e modelos variam entre rodadas. Os percentuais de rodadas 
 
 ## Resultados por rodada
 
-**59 rodadas** · 31 com ganho · 26 sem ganho · 2 com resultado inconclusivo
+**60 rodadas** · 31 com ganho · 26 sem ganho · 3 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [PT06](rodadas/PT06/README.md) | Treino | Correções supervisionadas em pesos separados por perfil | Inconclusivo |
 | [PT05](rodadas/PT05/README.md) | Saída | Desempate consistente para nomes repetidos em históricos longos | Ganho |
 | [PT04](rodadas/PT04/README.md) | Saída | Leitura nativa de blocos compactos na geração em português | Ganho |
 | [PT03](rodadas/PT03/README.md) | Pesos | Compactação reversível por bloco e por coluna | Ganho |
