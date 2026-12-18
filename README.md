@@ -24,9 +24,9 @@ As medianas são de um Apple M1 e excluem a camada opcional. O leitor reproduziu
 
 ## Última rodada em português
 
-[**PT07 · Perguntas e intenções de estudo com um segundo N1**](rodadas/PT07/README.md) · Inconclusivo
+[**PT08 · Escolha adaptativa de temas com recompensas simuladas**](rodadas/PT08/README.md) · Ganho
 
-O gerador reproduziu 1.600 de 1.600 formulações com temas novos e 320 de 320 com combinações também reservadas. O arquivo auxiliar ocupa 68.379 bytes. O leitor mantém 127.048 bytes adicionais de pesos residentes. O tempo mediano de geração foi 0,411 ms em um M1.
+A escolha do tema favorecido na segunda metade subiu de 11,56% para 83,67%. No controle passou de 33,78% para 33,33%. A diferença entre as mudanças foi de 72,56 pontos percentuais. O intervalo de 95% por reamostragem de pares foi de 70,22 a 74,89 pontos.
 
 ## Modelo de português
 
@@ -86,10 +86,11 @@ Os conjuntos de teste e modelos variam entre rodadas. Os percentuais de rodadas 
 
 ## Resultados por rodada
 
-**61 rodadas** · 31 com ganho · 26 sem ganho · 4 com resultado inconclusivo
+**62 rodadas** · 32 com ganho · 26 sem ganho · 4 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [PT08](rodadas/PT08/README.md) | Treino | Escolha adaptativa de temas com recompensas simuladas | Ganho |
 | [PT07](rodadas/PT07/README.md) | Treino | Perguntas e intenções de estudo com um segundo N1 | Inconclusivo |
 | [PT06](rodadas/PT06/README.md) | Treino | Correções supervisionadas em pesos separados por perfil | Inconclusivo |
 | [PT05](rodadas/PT05/README.md) | Saída | Desempate consistente para nomes repetidos em históricos longos | Ganho |
