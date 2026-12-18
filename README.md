@@ -8,9 +8,9 @@ O Mini Cabs combina um cálculo de ordem chamado N1 com uma rede recorrente e at
 
 ## Última rodada em português
 
-[**PT01 · Pesos de dois bits e calibração do N1 para português**](rodadas/PT01/README.md) · Inconclusivo
+[**PT02 · Onze tentativas de reduzir níveis e escalas sem retreinar**](rodadas/PT02/README.md) · Sem ganho
 
-O pacote ajustado ocupou 294.486 bytes, contra 4.266.717 bytes da referência, uma redução de 93,1% no arquivo. A calibração elevou de 29 para 31 as respostas idênticas à referência em 48 perguntas. Nas 32 questões de gramática, o número de respostas que continham o termo esperado caiu de 26 para 23. A referência acertou 25 por esse critério.
+Todas as onze alternativas mudaram respostas. A conversão ternária integral manteve 57 de 57 termos e reduziu o pacote de 294.486 para 242.014 bytes, mas mudou 262 de 354 textos. A conversão binária mudou 304. Retirar o maior ganho apenas da entrada alterou dois textos e economizou 1.103 bytes.
 
 ## Modelo de português
 
@@ -70,10 +70,11 @@ Os conjuntos de teste e modelos variam entre rodadas. Os percentuais de rodadas 
 
 ## Resultados por rodada
 
-**55 rodadas** · 28 com ganho · 25 sem ganho · 2 com resultado inconclusivo
+**56 rodadas** · 28 com ganho · 26 sem ganho · 2 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [PT02](rodadas/PT02/README.md) | Pesos | Onze tentativas de reduzir níveis e escalas sem retreinar | Sem ganho |
 | [PT01](rodadas/PT01/README.md) | Pesos | Pesos de dois bits e calibração do N1 para português | Inconclusivo |
 | [0054](rodadas/0054/README.md) | Saída | Escala de saída pelo expoente do máximo | Ganho |
 | [0053](rodadas/0053/README.md) | Neurônio | Limite da pré-ativação do N1 | Sem ganho |
