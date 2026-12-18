@@ -1,62 +1,80 @@
 # Mini Cabs
 
-**Pesquisa experimental em modelos de IA que rodam em um processador local.**
+**Pesquisa experimental sobre geração de texto em processadores locais.** Quanto podemos reduzir o tamanho dos pesos sem prejudicar as respostas ou aumentar o trabalho do processador?
 
-**E se parte da lógica de execução do modelo ficasse nos próprios pesos?** O Mini Cabs explora essa ideia para reduzir o trabalho que o computador faz antes de produzir o primeiro símbolo de uma resposta.
+O Mini Cabs combina um cálculo de ordem chamado N1 com uma rede recorrente e atenção ao histórico. As fichas públicas registram os resultados, os controles usados em cada comparação, as equações testadas e os limites das conclusões.
 
-Mudar três bits na linha de uma palavra pode trocar a instrução “copie esta palavra” por “escolha um dos vizinhos”. O código do motor permanece igual, mas os dados que chegam ao neurônio mudam. O motor define as operações disponíveis. Os pesos aprendidos determinam qual delas aplicar a cada palavra.
+[Modelo de português](#modelo-de-português) · [Pesos compactos](#pesos-compactos) · [Resultados por rodada](#resultados-por-rodada)
 
-[Resultados por rodada](#resultados-por-rodada) · [O neurônio N1](#o-neurônio-n1) · [Como ler os resultados](#como-ler-os-resultados)
+## Última rodada em português
 
-## O que existe dentro de um peso
+[**PT01 · Pesos de dois bits e calibração do N1 para português**](rodadas/PT01/README.md) · Inconclusivo
 
-Na variante experimental com filtro, cada palavra do vocabulário tem uma linha com 32 números de ponto flutuante de 32 bits. A linha ocupa 128 bytes. Reservamos os três bits menos significativos da primeira coordenada para indicar uma entre oito operações. Esses bits fazem parte do número. Escrevê-los pode alterar ligeiramente seu valor.
+O pacote ajustado ocupou 294.486 bytes, contra 4.266.717 bytes da referência, uma redução de 93,1% no arquivo. A calibração elevou de 29 para 31 as respostas idênticas à referência em 48 perguntas. Nas 32 questões de gramática, o número de respostas que continham o termo esperado caiu de 26 para 23. A referência acertou 25 por esse critério.
 
-| Onde fica | O que faz |
-| --- | --- |
-| Linha de pesos | Representa a palavra e guarda o código da operação escolhida no treino. |
-| Filtro de entrada | Interpreta o código e decide quais posições da frase serão usadas. |
-| N1 | Combina os vetores selecionados e registra informação sobre a ordem em que chegaram. |
-| Saída | Calcula as pontuações dos símbolos e emite um de cada vez, até o fim ou o limite de geração. |
+## Modelo de português
 
-Imagine duas escolhas pendentes. A primeira indica qual vizinho de uma palavra deve ser lido. A segunda será usada no ponto de escolha seguinte. Uma instrução consegue cancelar só a primeira e preservar a segunda. Para isso, o filtro usa dois bits de estado.
+A série PT-BR começa com uma rede de **1.051.297 parâmetros** treinada do zero para diálogos curtos em português brasileiro. A entrada combina palavras e trechos de três caracteres. O motor emite um símbolo por vez, com 1.666 códigos de saída e um mecanismo que permite copiar palavras da pergunta ou de mensagens anteriores.
 
-**A decisão aprendida fica nos pesos.** O motor em C dá significado a cada código. Em cada tarefa, o treino compara instruções candidatas, procurando evitar que entradas que exigem respostas diferentes fiquem indistinguíveis. Depois ajusta os valores numéricos do gerador. A tabela de operações é definida pelo projeto.
+### Como o N1 registra a ordem
 
-## O neurônio N1
-
-Somar dois vetores produz o mesmo resultado em qualquer ordem. Para distinguir algumas sequências que têm a mesma soma, o N1 mantém também uma área orientada em cada par de coordenadas. Uma linha de 32 números fornece 16 pares.
+Cada vetor de 96 coordenadas forma 48 pares. O N1 mantém uma soma **A** e uma área orientada **D** em cada par. O símbolo ∧ representa o determinante dos dois vetores no plano. A cada posição, o cálculo de área usa a soma anterior e o novo par **x**. Nesta versão, o fator de desconto **ρ** vale ½.
 
 ![Atualização da área orientada e da soma do N1](equacoes/estado.svg)
 
-Aqui, **x** é o próximo par, **A** é a soma acumulada e **D** é a área. O símbolo ∧ representa o determinante de dois vetores no plano. A área é calculada antes de atualizar a soma. Na variante sem desconto, ρ vale 1.
+Partindo de zero, os pares (1, 0) e (0, 1) produzem a soma (1, 1) em qualquer ordem. A área final vale +1 numa ordem e −1 na outra. Esse cálculo distingue algumas sequências com a mesma soma. Sequências distintas ainda podem chegar ao mesmo estado.
 
-Por exemplo, os vetores (1, 0) e (0, 1) somam (1, 1) nas duas ordens. Partindo de zero, a área termina em +1 numa ordem e em −1 na outra. Sequências diferentes ainda podem produzir o mesmo estado.
+![Leitura da soma e da área com sinais opostos nas duas coordenadas](equacoes/leitura.svg)
 
-![Como a soma e a área entram nas duas componentes da ativação](equacoes/leitura.svg)
+Na geração, **ℓ** representa o sinal local do início da resposta ou do símbolo anterior. **t** conta os vetores acumulados e **m** conta os pares de posições, com mínimo de um. A ativação SiLU atua sobre as duas componentes da leitura. A partir do segundo passo, o retorno do símbolo anterior também alimenta a soma e a área depois de um giro de 90 graus.
 
-O par local ℓ vem do símbolo anterior ou do início da geração. O contador t indica quantos vetores entraram no estado. A área entra com sinais opostos e m é o número de pares de posições, com mínimo de um. A variante de contraste usa os dois valores p e q para repartir a ativação.
+### Como uma resposta é gerada
 
-![Porta de contraste testada no N1](equacoes/contraste.svg)
+| Componente | Função |
+| --- | --- |
+| Atenção | Compara a representação da pergunta com as chaves das palavras do histórico e calcula uma média ponderada. Uma porta aprendida regula a contribuição dessa média. |
+| Unidade recorrente com portas (GRU) | Começa com o contexto da pergunta e do histórico. A cada passo, combina seu estado anterior com o sinal local e a ativação do N1. |
+| Saída | Compara as pontuações dos códigos do vocabulário e das posições que podem ser copiadas. A geração termina no código de fim ou no limite de 48 símbolos. |
 
-O ganho g fica entre zero e um. Uma componente recebe g e a outra recebe o complemento. Na geração, o símbolo emitido também participa da próxima atualização. O motor pode entregar cada trecho assim que o calcula.
+O modelo recebe as trocas anteriores, mas agrupa na mesma faixa de idade todas as mensagens de sete ou mais trocas atrás. Isso dificulta distinguir qual informação veio por último. Uma palavra copiada retorna ao gerador com um código genérico. A conversa não atualiza os pesos automaticamente.
+
+## Pesos compactos
+
+Na [rodada PT01](rodadas/PT01/README.md), dois bits selecionam um dos níveis −3, −1, +1 e +3. Um segundo código de dois bits escolhe a escala compartilhada por um bloco de oito ou 16 coeficientes. O arquivo completo ocupa **2,24 bits por parâmetro**, em média, incluindo escalas, vetores auxiliares em 16 bits, vocabulários e metadados.
+
+![Grade de quatro níveis, escolha da escala e perda de calibração do N1 PT-BR](rodadas/PT01/equacao.svg)
+
+Na fórmula, **k** seleciona a escala e **q** seleciona o nível de cada coeficiente. A calibração combina o erro em relação aos alvos de treino e a divergência em relação às previsões da rede original. A ficha PT01 apresenta as constantes e as condições do ensaio.
+
+| Versão na PT01 | Pessoa verbal | Posse | Correção | Respostas idênticas à referência |
+| --- | ---: | ---: | ---: | ---: |
+| Referência de 32 bits | 15/16 | 5/8 | 5/8 | 48/48 |
+| Compacta direta | 15/16 | 5/8 | 6/8 | 29/48 |
+| Compacta calibrada | 15/16 | 4/8 | 4/8 | 31/48 |
+
+As três primeiras colunas medem a presença do termo esperado, inclusive a acentuação. A última compara o texto inteiro e inclui 16 perguntas adicionais de conversa livre. Reproduzir uma resposta errada da referência também conta como igualdade. A abertura do pacote PT01 restaura os pesos em 32 bits na memória. O tamanho do arquivo, a memória em uso e o tempo de processamento são medidas distintas.
+
+## Variantes históricas
+
+Os **filtros de três bits** pertencem a experimentos anteriores. Nessas variantes, os três bits menos significativos de uma coordenada selecionavam uma entre oito operações sobre a entrada. A série PT-BR começou sem esse filtro. A [porta de contraste da rodada 0002](rodadas/0002/README.md) também é uma variante histórica.
 
 ## Como ler os resultados
 
-Cada rodada tem uma pergunta, um controle, um resultado e uma limitação. Quando a regra matemática muda, a ficha traz a equação testada e sua legenda. Algumas fórmulas descrevem tentativas descartadas. As otimizações de implementação preservam a regra matemática quando indicado.
+As rodadas numéricas e a série PT-BR têm numeração independente. A tabela segue a ordem de publicação, da mais recente para a mais antiga. Cada ficha registra seu escopo. Algumas descrevem hipóteses descartadas.
 
-* **Ganho** indica confirmação no cenário descrito. O critério de referência é pelo menos 5% de economia em uma medida principal ou dois pontos percentuais de melhora em qualidade, sem regressão relevante nos controles definidos para aquela rodada.
-* **Sem ganho** registra uma hipótese que falhou em algum critério, mesmo que uma das medidas tenha melhorado.
-* **Inconclusivo** indica que a evidência ainda não permite decidir.
+* **Ganho** indica confirmação no ensaio descrito. Na série numérica, o critério de referência é economia de pelo menos 5% em uma medida principal ou melhora de dois pontos percentuais em qualidade, sem regressão relevante nos controles da rodada.
+* **Sem ganho** indica que a hipótese falhou em um critério, mesmo quando outra medida melhorou.
+* **Inconclusivo** indica que a evidência disponível não permite decidir.
 
-Os testes incluem tarefas sintéticas pequenas. O tempo de CPU do núcleo, a duração do treino e o tempo que uma pessoa espera pela resposta são medidas diferentes. Os percentuais de rodadas distintas não devem ser somados. A pesquisa avalia combinações de técnicas e não estabelece prioridade científica ou superioridade geral do modelo.
+Os conjuntos de teste e modelos variam entre rodadas. Os percentuais de rodadas diferentes não se somam. Os resultados locais ainda não demonstram capacidade geral de diálogo nem superioridade sobre outras arquiteturas.
 
 ## Resultados por rodada
 
-**54 rodadas** · 28 com ganho · 25 sem ganho · 1 com resultado inconclusivo
+**55 rodadas** · 28 com ganho · 25 sem ganho · 2 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [PT01](rodadas/PT01/README.md) | Pesos | Pesos de dois bits e calibração do N1 para português | Inconclusivo |
 | [0054](rodadas/0054/README.md) | Saída | Escala de saída pelo expoente do máximo | Ganho |
 | [0053](rodadas/0053/README.md) | Neurônio | Limite da pré-ativação do N1 | Sem ganho |
 | [0052](rodadas/0052/README.md) | Fluxo | Primeira emissão e entrega incremental | Sem ganho |
