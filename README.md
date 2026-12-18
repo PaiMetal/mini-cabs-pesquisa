@@ -8,9 +8,9 @@ O Mini Cabs combina um cálculo de ordem chamado N1 com uma rede recorrente e at
 
 ## Última rodada em português
 
-[**PT04 · Leitura nativa de blocos compactos na geração em português**](rodadas/PT04/README.md) · Ganho
+[**PT05 · Desempate consistente para nomes repetidos em históricos longos**](rodadas/PT05/README.md) · Ganho
 
-Os pesos em memória passaram de 4.205.188 para 392.889 bytes. As medianas de CPU por resposta caíram de 1,084 para 0,471 ms sem histórico, de 1,962 para 1,316 ms com 15 trocas e de 12,010 para 9,170 ms com 205 trocas. As 538 comparações reproduziram o mesmo texto e os mesmos eventos de geração.
+A versão PT04 divergiu em 54 dos 90 casos extras. O novo particionamento preservou os eventos do motor de referência em 628 de 628 casos. O pacote permaneceu em 266.736 bytes e os pesos residentes em 392.889 bytes. As medianas de CPU foram 0,469, 1,317 e 9,178 ms por resposta contra 1,074, 1,982 e 12,083 ms com o leitor original, em históricos de zero, 15 e 205 trocas.
 
 ## Modelo de português
 
@@ -70,10 +70,11 @@ Os conjuntos de teste e modelos variam entre rodadas. Os percentuais de rodadas 
 
 ## Resultados por rodada
 
-**58 rodadas** · 30 com ganho · 26 sem ganho · 2 com resultado inconclusivo
+**59 rodadas** · 31 com ganho · 26 sem ganho · 2 com resultado inconclusivo
 
 | Rodada | Frente | Experimento | Decisão |
 | ---: | --- | --- | --- |
+| [PT05](rodadas/PT05/README.md) | Saída | Desempate consistente para nomes repetidos em históricos longos | Ganho |
 | [PT04](rodadas/PT04/README.md) | Saída | Leitura nativa de blocos compactos na geração em português | Ganho |
 | [PT03](rodadas/PT03/README.md) | Pesos | Compactação reversível por bloco e por coluna | Ganho |
 | [PT02](rodadas/PT02/README.md) | Pesos | Onze tentativas de reduzir níveis e escalas sem retreinar | Sem ganho |
